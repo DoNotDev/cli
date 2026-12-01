@@ -2,7 +2,7 @@
   "$schema": "./dependencies-matrix.schema.json",
   "version": "0.0.8",
   "description": "Centralized dependency versions for DoNotDev framework. Single source of truth for all external dependencies. Third-party optional deps are auto-detected from peerDependenciesMeta via scanInstalledPackageOptionals() — no manual constants update needed.",
-  "lastUpdated": "2026-11-27",
+  "lastUpdated": "2026-12-01",
   "migrationGuides": {
     "0.0→0.1": {
       "path": "docs/migration/v0.0-to-v0.1.md",
@@ -22,7 +22,7 @@
     "@donotdev/ai": {
       "description": "AI package - provider-agnostic LLM plumbing",
       "packages": {
-        "@donotdev/ai": "^0.3.2"
+        "@donotdev/ai": "^0.3.3"
       }
     },
     "@donotdev/graphql": {
@@ -40,55 +40,55 @@
     "@donotdev/testing": {
       "description": "Testing utilities - opt-in, not scaffolded by default",
       "packages": {
-        "@donotdev/testing": "^0.3.2"
+        "@donotdev/testing": "^0.3.3"
       }
     },
     "@donotdev/auth": {
       "description": "Authentication package",
       "packages": {
-        "@donotdev/auth": "^0.3.8"
+        "@donotdev/auth": "^0.3.9"
       }
     },
     "@donotdev/billing": {
       "description": "Billing package",
       "packages": {
-        "@donotdev/billing": "^0.3.4"
+        "@donotdev/billing": "^0.3.5"
       }
     },
     "@donotdev/components": {
       "description": "UI components package",
       "packages": {
-        "@donotdev/components": "^0.3.11"
+        "@donotdev/components": "^0.3.12"
       }
     },
     "@donotdev/core": {
       "description": "Core framework package",
       "packages": {
-        "@donotdev/core": "^0.3.10"
+        "@donotdev/core": "^0.3.11"
       }
     },
     "@donotdev/crud": {
       "description": "CRUD operations package",
       "packages": {
-        "@donotdev/crud": "^0.3.9"
+        "@donotdev/crud": "^0.3.10"
       }
     },
     "@donotdev/demo": {
       "description": "Zero-backend demo provider package",
       "packages": {
-        "@donotdev/demo": "^0.3.2"
+        "@donotdev/demo": "^0.3.3"
       }
     },
     "@donotdev/firebase": {
       "description": "Firebase provider package",
       "packages": {
-        "@donotdev/firebase": "^0.3.6"
+        "@donotdev/firebase": "^0.3.7"
       }
     },
     "@donotdev/functions": {
       "description": "Firebase Functions package",
       "packages": {
-        "@donotdev/functions": "^0.3.5"
+        "@donotdev/functions": "^0.3.6"
       }
     },
     "@donotdev/oauth": {
@@ -100,25 +100,25 @@
     "@donotdev/templates": {
       "description": "Page templates package",
       "packages": {
-        "@donotdev/templates": "^0.3.5"
+        "@donotdev/templates": "^0.3.6"
       }
     },
     "@donotdev/ui": {
       "description": "UI and routing package",
       "packages": {
-        "@donotdev/ui": "^0.3.11"
+        "@donotdev/ui": "^0.3.12"
       }
     },
     "@donotdev/expo": {
       "description": "Expo/React Native components package",
       "packages": {
-        "@donotdev/expo": "^0.3.6"
+        "@donotdev/expo": "^0.3.7"
       }
     },
     "@donotdev/supabase": {
       "description": "Supabase provider package",
       "packages": {
-        "@donotdev/supabase": "^0.3.6"
+        "@donotdev/supabase": "^0.3.7"
       }
     },
     "supabase-js": {
@@ -309,6 +309,12 @@
         "@ai-sdk/react": "^4.0.174"
       }
     },
+    "xyflow": {
+      "description": "React Flow (node-based editor canvas, MIT, xyflow / webkid GmbH). Optional peer of @donotdev/ai: only the chatbot tree editor imports it.",
+      "packages": {
+        "@xyflow/react": "^13.0.3"
+      }
+    },
     "ai-sdk-providers": {
       "description": "Vercel AI SDK model providers, loaded lazily by the @donotdev/functions AI route.",
       "packages": {
@@ -494,13 +500,13 @@
     "@donotdev/cli": {
       "description": "Cli package",
       "packages": {
-        "@donotdev/cli": "^0.3.7"
+        "@donotdev/cli": "^0.3.8"
       }
     },
     "@donotdev/mcp-server": {
       "description": "MCP server for component type lookups",
       "packages": {
-        "@donotdev/mcp-server": "^0.3.3"
+        "@donotdev/mcp-server": "^0.3.4"
       }
     },
     "mcp-sdk": {
@@ -572,7 +578,7 @@
     "@donotdev/canvas": {
       "description": "Canvas package",
       "packages": {
-        "@donotdev/canvas": "^0.3.2"
+        "@donotdev/canvas": "^0.3.3"
       }
     }
   },
@@ -590,14 +596,28 @@
         "@donotdev/auth",
         "@donotdev/components",
         "@donotdev/core",
+        "@donotdev/crud",
         "lucide-react",
         "ai-sdk",
-        "ai-sdk-react"
+        "ai-sdk-react",
+        "xyflow"
       ],
       "devDependencies": [
         "ai-sdk",
-        "ai-sdk-react"
-      ]
+        "ai-sdk-react",
+        "xyflow"
+      ],
+      "peerDependenciesMeta": {
+        "ai-sdk": {
+          "optional": true
+        },
+        "ai-sdk-react": {
+          "optional": true
+        },
+        "xyflow": {
+          "optional": true
+        }
+      }
     },
     "@donotdev/graphql": {
       "devDependencies": [
