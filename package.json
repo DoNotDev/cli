@@ -1,6 +1,6 @@
 {
   "name": "@donotdev/cli",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "description": "Command-line interface for DoNotDev Framework",
   "type": "module",
   "private": false,

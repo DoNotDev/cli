@@ -8,6 +8,9 @@
       "dependsOn": [
         "^build"
       ],
+      "env": [
+        "DNDEV_INDEXNOW_KEY"
+      ],
       "outputs": [
         "*/dist/**",
         "!**/node_modules/**"

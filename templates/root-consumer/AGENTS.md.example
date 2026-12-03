@@ -62,7 +62,6 @@ Run **`dndev --help`** for the full list. **`dndev create-app`** is interactive 
 
 - **No local database.** The app runs locally against the live Supabase database. Never `--local`, never `supabase start` / `supabase db reset`.
 - **Live data:** reads OK. Live writes and migrations only on the owner's order.
-- **Framework changes** arrive via `dn pack --install` run from the framework repo (unpublished build). A `bun install` reverts them: re-run `dn pack`.
 - **Test** by running the app locally on the live database. Typecheck with `dn tc` once at the end of the work batch (before commit / deploy), never after each change or feature.
 - **Deploy** only on the owner's order.
 
