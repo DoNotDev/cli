@@ -11,10 +11,7 @@
       "env": [
         "DNDEV_INDEXNOW_KEY"
       ],
-      "outputs": [
-        "*/dist/**",
-        "!**/node_modules/**"
-      ]
+      "cache": false
     },
     "type-check": {
       "dependsOn": [

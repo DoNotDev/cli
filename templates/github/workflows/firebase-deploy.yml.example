@@ -20,7 +20,7 @@ jobs:
         with:
           path: {{projectName}}
 
-      # Step 3: Checkout dndev repository
+      # Step 3: Checkout the framework repository
       - name: Checkout DnDev Repository
         uses: actions/checkout@v4
         with:

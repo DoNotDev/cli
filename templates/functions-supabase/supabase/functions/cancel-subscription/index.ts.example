@@ -1,6 +1,6 @@
 // supabase/functions/cancel-subscription/index.ts
 // Supabase Edge Function — Cancel Subscription
-// Deploy: supabase functions deploy cancel-subscription
+// Deploy: dndev deploy
 
 import { createCancelSubscription } from '@donotdev/functions/supabase';
 

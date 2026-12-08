@@ -88,12 +88,27 @@ const base = (w) => w.slice(w.lastIndexOf('/') + 1);
 const PM = ['bun', 'npm', 'yarn', 'pnpm'];
 const TEST_RUNNERS = ['vitest', 'jest', 'playwright'];
 let verdict = '';
+// The directory a later install runs in (the last `cd` before it; empty: the project's).
+let cwd = '';
+let installDir = '';
 for (const w0 of cmds) {
   let w = w0;
-  while (w.length && (/^[A-Za-z_][A-Za-z0-9_]*=/.test(w[0]) || ['time', 'exec', 'command'].includes(w[0]))) w = w.slice(1);
+  for (;;) {
+    if (w.length && (/^[A-Za-z_][A-Za-z0-9_]*=/.test(w[0]) || ['time', 'exec', 'command', 'env', 'nohup'].includes(w[0]))) { w = w.slice(1); continue; }
+    // `timeout [-s SIG] [-k DUR] DURATION cmd`, `nice [-n N] cmd`: the command is what follows.
+    if (w[0] === 'timeout' || w[0] === 'nice') {
+      const isTimeout = w[0] === 'timeout';
+      w = w.slice(1);
+      while (w.length && w[0].startsWith('-')) w = w.slice(['-s', '-k', '-n', '--signal', '--kill-after'].includes(w[0]) ? 2 : 1);
+      if (isTimeout && /^[0-9.]+[smhd]?$/.test(w[0] ?? '')) w = w.slice(1);
+      continue;
+    }
+    break;
+  }
   if (!w.length) continue;
   const head = base(w[0]);
   let rest = w.slice(1);
+  if (head === 'cd') { cwd = rest[0] ?? ''; continue; }
   let runner = ['bunx', 'npx', 'pnpx'].includes(head);
   if ((head === 'pnpm' && ['dlx', 'exec'].includes(rest[0])) || (head === 'bun' && rest[0] === 'x')) {
     runner = true;
@@ -103,28 +118,44 @@ for (const w0 of cmds) {
   if (runner && rest.find((a) => !a.startsWith('-')) === 'tsc') { verdict = 'tsc'; break; }
   if (PM.includes(head) && (rest[0] === 'test' || (rest[0] === 'run' && /^test(:|$)/.test(rest[1] ?? '')))) { verdict = 'test'; break; }
   if (TEST_RUNNERS.includes(head) || (runner && TEST_RUNNERS.includes(rest.find((a) => !a.startsWith('-')) ?? ''))) { verdict = 'test'; break; }
-  if (PM.includes(head) && (rest[0] === 'install' || rest[0] === 'i') && !verdict) verdict = 'install';
+  if (PM.includes(head) && (rest[0] === 'install' || rest[0] === 'i') && !verdict) {
+    verdict = 'install';
+    installDir = cwd;
+  }
 }
-process.stdout.write(verdict);
+// "install" carries its directory after a tab.
+process.stdout.write(verdict === 'install' ? `install\t${installDir}` : verdict);
 JS
 )
 VERDICT=$(printf '%s' "$COMMAND" | bun -e "$ANALYZER")
 
-# Block raw TypeScript compiler (must use dn tc)
+# Block raw TypeScript compiler (must use dndev tc)
 if [ "$VERDICT" = "tsc" ]; then
-  echo "BLOCKED: Use 'dn tc' for type-checking, never raw tsc / bunx tsc / npx tsc." >&2
+  echo "BLOCKED: Use 'dndev tc' for type-checking, never raw tsc / bunx tsc / npx tsc." >&2
   exit 2
 fi
 
-# Block raw test runners (must use dn test: raw runners pick up the Playwright e2e specs)
+# Block raw test runners (must use dndev test: raw runners pick up the Playwright e2e specs)
 if [ "$VERDICT" = "test" ]; then
-  echo "BLOCKED: Run tests with 'dn test --app <app>' (UAT: 'dn test:uat'), never raw bun test / vitest / playwright: they pick up the e2e specs and report false failures." >&2
+  echo "BLOCKED: Run unit tests with 'dndev test --app <app> [files...]' (files relative to the app), e2e with 'dndev test:uat <app>'. Never raw bun test / vitest / playwright: they pick up the e2e specs and report false failures." >&2
   exit 2
 fi
 
 # Block reinstall once dependencies are installed (the first install of a fresh scaffold is allowed)
 # bun add IS allowed — consumer projects may need additional packages
-if [ "$VERDICT" = "install" ] && [ -d "${CLAUDE_PROJECT_DIR:-.}/node_modules" ]; then
+# The directory checked is the one the install runs in (a leading `cd`), not always the project:
+# an install in the framework repo (packages/cli) is that repo's business, not this app's guard.
+INSTALL_DIR=""
+if [ "${VERDICT%%$'\t'*}" = "install" ]; then
+  INSTALL_DIR="${VERDICT#install$'\t'}"
+  case "$INSTALL_DIR" in
+    "") INSTALL_DIR="${CLAUDE_PROJECT_DIR:-.}" ;;
+    /*) ;;
+    *) INSTALL_DIR="${CLAUDE_PROJECT_DIR:-.}/$INSTALL_DIR" ;;
+  esac
+  [ -d "$INSTALL_DIR/packages/cli" ] && INSTALL_DIR=""
+fi
+if [ -n "$INSTALL_DIR" ] && [ -d "$INSTALL_DIR/node_modules" ]; then
   echo "BLOCKED: Dependencies are already installed. Use 'bun add <pkg>' to add a package; a full reinstall is not needed." >&2
   exit 2
 fi

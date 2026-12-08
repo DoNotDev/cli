@@ -31,7 +31,7 @@ Rules:
 ## Step 2 - Validate
 
 ```bash
-dn tc
+dndev tc
 ```
 
 Type-check must pass before commit / deploy. Run it once at the end of the work batch (before commit / deploy), never after each change or feature: skip this step when more work follows in the batch.

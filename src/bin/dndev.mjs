@@ -155,6 +155,18 @@ const ACTION_OVERRIDES = {
     });
   },
 
+  // test: positional test files after the options (main(options, files)).
+  'test': async (options, files) => {
+    const { main } = await import('./commands/test.js');
+    process.exitCode = await main(options, files);
+  },
+
+  // test:uat: main(apps, options), apps first.
+  'test:uat': async (options, apps) => {
+    const { main } = await import('./commands/test-uat.js');
+    process.exitCode = await main(apps, options);
+  },
+
   'deploy': async (options, app) => {
     const { main } = await import('./commands/deploy.js');
     await main({ ...options, app });

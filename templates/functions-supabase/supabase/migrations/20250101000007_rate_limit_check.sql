@@ -47,7 +47,7 @@ BEGIN
       WHEN rate_limits.window_start + v_window_interval <= v_now
         THEN NULL
       -- Threshold just exceeded: block
-      WHEN rate_limits.attempts + 1 >= p_max_attempts
+      WHEN rate_limits.attempts + 1 > p_max_attempts
         THEN v_now + v_block_interval
       ELSE NULL
     END,

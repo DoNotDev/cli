@@ -1,6 +1,6 @@
 // supabase/functions/disconnect-oauth/index.ts
 // Supabase Edge Function — OAuth Disconnect
-// Deploy: supabase functions deploy disconnect-oauth
+// Deploy: dndev deploy
 
 import { createDisconnect } from '@donotdev/functions/supabase';
 

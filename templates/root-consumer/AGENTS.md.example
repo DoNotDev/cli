@@ -15,7 +15,7 @@ Architecture and API contracts: **`get_guideline(...)`** and **`lookup_symbol(..
 
 ## The 5 phases
 
-Work inside an active phase: **`start_phase(N)`** before work, **`complete_phase({ files })`** before moving on, **`dn tc`** once at the end of the work batch (before commit / deploy), never after each change or feature.
+Work inside an active phase: **`start_phase(N)`** before work, **`complete_phase({ files })`** before moving on, **`dndev tc`** once at the end of the work batch (before commit / deploy), never after each change or feature.
 
 | Phase | Name | Skill (slash) | Focus |
 |-------|------|---------------|--------|
@@ -47,22 +47,26 @@ Last resort: after **`lookup_symbol`** + **`search_framework`**. If you must add
 
 ## CLI essentials
 
-`dndev` is the project CLI (global or `bunx dndev`). Common commands:
+`dndev` is the project CLI (global or `bunx dndev`). These commands are all you need; the framework does the rest:
 
 | Command | Purpose |
 |---------|---------|
-| `dndev dev` / `dndev dev:app` | Dev server |
-| `dn tc` / `dn tc --package <name>` | Type-check, once at the end of the work batch (before commit / deploy), never after each change or feature |
-| `dndev build` | Production build |
-| `dndev coach` / `dndev setup` / `dndev doctor` | Env and health |
+| `dndev tc` | Type-check, once at the end of the work batch (before commit / deploy), never after each change or feature |
+| `dndev dev <app>` | Dev server |
+| `dndev test --app <app> [files...]` | Unit tests (all, or the given files, relative to the app) |
+| `dndev test:uat <app>` | E2E tests on a throwaway stack |
+| `dndev build <app>` | Production build |
+| `dndev preview <app>` | Serve the production build |
+| `dndev uat <app>` | Ship to the UAT environment |
+| `dndev deploy <app>` | Ship to production (database, functions, frontend) |
 
-Run **`dndev --help`** for the full list. **`dndev create-app`** is interactive (no `--preset`).
+Never raw `tsc`, `vitest`, `bun test`, `playwright` or a provider CLI (`supabase`, `firebase`, `vercel`): the commands above run them the right way. **`dndev create-app`** is interactive (no `--preset`).
 
 ## Dev & test flow
 
-- **No local database.** The app runs locally against the live Supabase database. Never `--local`, never `supabase start` / `supabase db reset`.
+- **No local database.** The app runs locally against the live Supabase database. Never `--local`.
 - **Live data:** reads OK. Live writes and migrations only on the owner's order.
-- **Test** by running the app locally on the live database. Typecheck with `dn tc` once at the end of the work batch (before commit / deploy), never after each change or feature.
+- **Test** by running the app locally on the live database. Typecheck with `dndev tc` once at the end of the work batch (before commit / deploy), never after each change or feature.
 - **Deploy** only on the owner's order.
 
 ## Docs and markdown

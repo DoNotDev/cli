@@ -1,6 +1,6 @@
 // supabase/functions/change-plan/index.ts
 // Supabase Edge Function — Change Subscription Plan
-// Deploy: supabase functions deploy change-plan
+// Deploy: dndev deploy
 
 import { createChangePlan } from '@donotdev/functions/supabase';
 

@@ -47,7 +47,7 @@ dndev deploy                 # Deploy to Firebase (hosting + functions + rules)
 dndev sync-secrets           # Push .dndev.secrets values to Firebase Secret Manager
 
 # Quality
-dn tc                        # Type-check (preferred)
+dndev tc                        # Type-check (preferred)
 bun test                     # Run tests
 dndev build                  # Production build (or bun run build per app)
 ```

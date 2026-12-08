@@ -1,6 +1,6 @@
 // supabase/functions/get-user-auth-status/index.ts
 // Supabase Edge Function — Get User Auth Status
-// Deploy: supabase functions deploy get-user-auth-status
+// Deploy: dndev deploy
 
 import { createGetUserAuthStatus } from '@donotdev/functions/supabase';
 

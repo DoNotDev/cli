@@ -1,6 +1,6 @@
 // supabase/functions/create-checkout-session/index.ts
 // Supabase Edge Function — Stripe Checkout Session
-// Deploy: supabase functions deploy create-checkout-session
+// Deploy: dndev deploy
 
 import { createCheckoutSession } from '@donotdev/functions/supabase';
 
