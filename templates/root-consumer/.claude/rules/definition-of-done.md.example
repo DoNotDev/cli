@@ -7,6 +7,12 @@ globs: "src/**,apps/**"
 
 Every change is incomplete until ALL applicable items are done.
 
+## Checks: ask after coding, never before
+
+Code first: never ask anything before or while coding. When the coding of a feature or fix is finished and reviewed, tell the owner in one concise message that coding is over and reviewed, and ask who runs each check: typecheck, unit tests, server start, browser test (agent / owner?). A change of assets or content only (images, icons, copy, locale texts, config values) asks nothing: the agent checks it itself.
+
+Run only the checks assigned to the agent, once, at the end of the work batch. Never start a server or open a browser assigned to the owner, and never report an owner-assigned check as passed without the owner's result. The answers hold for this run only.
+
 ## Mandatory (every change)
 
 1. **Code** - simple, follows existing patterns, robust, secure
@@ -30,10 +36,10 @@ Every skill output MUST end with:
 ```
 ## Definition of Done
 - [x] Code: <files changed>
-- [x] Typecheck: dndev tc - PASS, or deferred (more work follows in the batch)
+- [x] Typecheck: dndev tc - PASS, owner-assigned, or deferred (more work follows in the batch)
 - [x] i18n: <locale files updated, or N/A>
 - [x] Tests: <test file, or N/A>
 - [x] Spec compliance: <verified, or N/A>
-- [x] Visual review: <screenshot paths, or N/A>
+- [x] Visual review: <screenshot paths, owner-assigned, or N/A>
 - [x] Design pass: <findings fixed, or N/A>
 ```
