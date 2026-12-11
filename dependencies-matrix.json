@@ -2,7 +2,7 @@
   "$schema": "./dependencies-matrix.schema.json",
   "version": "0.0.8",
   "description": "Centralized dependency versions for DoNotDev framework. Single source of truth for all external dependencies. Third-party optional deps are auto-detected from peerDependenciesMeta via scanInstalledPackageOptionals() — no manual constants update needed.",
-  "lastUpdated": "2026-12-10",
+  "lastUpdated": "2026-12-11",
   "migrationGuides": {
     "0.0→0.1": {
       "path": "docs/migration/v0.0-to-v0.1.md",
@@ -22,97 +22,97 @@
     "@donotdev/ai": {
       "description": "AI package - provider-agnostic LLM plumbing",
       "packages": {
-        "@donotdev/ai": "^0.4.1"
+        "@donotdev/ai": "^0.4.2"
       }
     },
     "@donotdev/graphql": {
       "description": "GraphQL data provider - opt-in, not scaffolded by default",
       "packages": {
-        "@donotdev/graphql": "^0.4.1"
+        "@donotdev/graphql": "^0.4.2"
       }
     },
     "@donotdev/restcrud": {
       "description": "REST CRUD data provider - opt-in, not scaffolded by default",
       "packages": {
-        "@donotdev/restcrud": "^0.4.1"
+        "@donotdev/restcrud": "^0.4.2"
       }
     },
     "@donotdev/testing": {
       "description": "Testing utilities - opt-in, not scaffolded by default",
       "packages": {
-        "@donotdev/testing": "^0.4.1"
+        "@donotdev/testing": "^0.4.2"
       }
     },
     "@donotdev/auth": {
       "description": "Authentication package",
       "packages": {
-        "@donotdev/auth": "^0.4.1"
+        "@donotdev/auth": "^0.4.2"
       }
     },
     "@donotdev/billing": {
       "description": "Billing package",
       "packages": {
-        "@donotdev/billing": "^0.4.1"
+        "@donotdev/billing": "^0.4.2"
       }
     },
     "@donotdev/components": {
       "description": "UI components package",
       "packages": {
-        "@donotdev/components": "^0.4.1"
+        "@donotdev/components": "^0.4.2"
       }
     },
     "@donotdev/core": {
       "description": "Core framework package",
       "packages": {
-        "@donotdev/core": "^0.4.1"
+        "@donotdev/core": "^0.4.2"
       }
     },
     "@donotdev/crud": {
       "description": "CRUD operations package",
       "packages": {
-        "@donotdev/crud": "^0.4.1"
+        "@donotdev/crud": "^0.4.2"
       }
     },
     "@donotdev/demo": {
       "description": "Zero-backend demo provider package",
       "packages": {
-        "@donotdev/demo": "^0.4.1"
+        "@donotdev/demo": "^0.4.2"
       }
     },
     "@donotdev/firebase": {
       "description": "Firebase provider package",
       "packages": {
-        "@donotdev/firebase": "^0.4.1"
+        "@donotdev/firebase": "^0.4.2"
       }
     },
     "@donotdev/functions": {
       "description": "Firebase Functions package",
       "packages": {
-        "@donotdev/functions": "^0.4.1"
+        "@donotdev/functions": "^0.4.2"
       }
     },
     "@donotdev/oauth": {
       "description": "OAuth package",
       "packages": {
-        "@donotdev/oauth": "^0.4.1"
+        "@donotdev/oauth": "^0.4.2"
       }
     },
     "@donotdev/templates": {
       "description": "Page templates package",
       "packages": {
-        "@donotdev/templates": "^0.4.1"
+        "@donotdev/templates": "^0.4.2"
       }
     },
     "@donotdev/ui": {
       "description": "UI and routing package",
       "packages": {
-        "@donotdev/ui": "^0.4.1"
+        "@donotdev/ui": "^0.4.2"
       }
     },
     "@donotdev/supabase": {
       "description": "Supabase provider package",
       "packages": {
-        "@donotdev/supabase": "^0.4.1"
+        "@donotdev/supabase": "^0.4.2"
       }
     },
     "supabase-js": {
@@ -431,13 +431,13 @@
     "@donotdev/cli": {
       "description": "Cli package",
       "packages": {
-        "@donotdev/cli": "^0.4.1"
+        "@donotdev/cli": "^0.4.2"
       }
     },
     "@donotdev/mcp-server": {
       "description": "MCP server for component type lookups",
       "packages": {
-        "@donotdev/mcp-server": "^0.4.1"
+        "@donotdev/mcp-server": "^0.4.2"
       }
     },
     "mcp-sdk": {
@@ -469,7 +469,7 @@
     "@donotdev/security": {
       "description": "Security package",
       "packages": {
-        "@donotdev/security": "^0.4.1"
+        "@donotdev/security": "^0.4.2"
       }
     },
     "xterm": {
@@ -515,7 +515,7 @@
     "@donotdev/canvas": {
       "description": "Canvas package",
       "packages": {
-        "@donotdev/canvas": "^0.4.1"
+        "@donotdev/canvas": "^0.4.2"
       }
     }
   },
