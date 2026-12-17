@@ -1,6 +1,14 @@
 # @donotdev/cli
 
-## Unreleased
+## 0.5.0
+
+### Breaking Changes
+
+- **Breaking:** `dndev test:uat` is removed: `dndev test` asks at a terminal, `dndev test --e2e <apps>` for agents and CI; `dndev preview <apps...>` serves the production builds on the project's UAT stack (`@donotdev/tooling` changelog). The consumer templates (AGENTS.md, guard-bash hook) name the new commands; `dndev bump` brings them.
+
+## 0.2.0 – 0.4.2
+
+Shipped across 0.2.0 to 0.4.2; not split by release at the time.
 
 ### Breaking Changes
 
@@ -9,6 +17,7 @@
 ### Patch Changes
 
 - Demo app template `entities/Contact.ts.example`: the fields a guest fills on the public form (`name`, `email`, `phone`) are `editable: 'create-only'` (were `'admin'`): with write access enforced (`@donotdev/core` 0.3.16) a guest's submission was refused by the client check and by the database guard (`DN403`), the case the CRUD guide's migration lists. Apps scaffolded from it: same change in `entities/Contact.ts`.
+
 - Supabase template migration `20250101000007_rate_limit_check.sql`: a rate limit lets exactly `p_max_attempts` calls through per window (was one fewer).
 
 ## 0.1.43

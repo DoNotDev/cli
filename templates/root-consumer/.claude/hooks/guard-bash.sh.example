@@ -137,7 +137,7 @@ fi
 
 # Block raw test runners (must use dndev test: raw runners pick up the Playwright e2e specs)
 if [ "$VERDICT" = "test" ]; then
-  echo "BLOCKED: Run unit tests with 'dndev test --app <app> [files...]' (files relative to the app), e2e with 'dndev test:uat <app>'. Never raw bun test / vitest / playwright: they pick up the e2e specs and report false failures." >&2
+  echo "BLOCKED: Run unit tests with 'dndev test --app <app> [files...]' (files relative to the app), e2e with 'dndev test --e2e <app>'. Never raw bun test / vitest / playwright: they pick up the e2e specs and report false failures." >&2
   exit 2
 fi
 

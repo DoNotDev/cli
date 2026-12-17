@@ -141,8 +141,11 @@ const ACTION_OVERRIDES = {
       const { main } = await import('./commands/uat.js');
       await main({ ...options, app });
     } catch (error) {
-      // --refresh-data throws before the deploy runs: report it, exit non-zero.
-      console.error(`Command failed: ${error.message}`);
+      // --refresh-data throws before the deploy runs: exit non-zero, and report it unless
+      // the failed step already printed it (wasDisplayed, utils/cli-run.ts).
+      if (!error[Symbol.for('dndev.displayed')]) {
+        console.error(`Command failed: ${error.message}`);
+      }
       process.exitCode = error.context?.exitCode || 1;
     }
   },
@@ -161,10 +164,21 @@ const ACTION_OVERRIDES = {
     process.exitCode = await main(options, files);
   },
 
-  // test:uat: main(apps, options), apps first.
-  'test:uat': async (options, apps) => {
-    const { main } = await import('./commands/test-uat.js');
+  // preview: main(apps, options), apps first.
+  'preview': async (options, apps) => {
+    const { main } = await import('./commands/preview.js');
     process.exitCode = await main(apps, options);
+  },
+
+  // stats: main(options, app), exit code 1 when a Lighthouse run failed.
+  'stats': async (options, app) => {
+    try {
+      const { main } = await import('./commands/stats.js');
+      process.exitCode = await main(options, app);
+    } catch (error) {
+      console.error(`Command failed: ${error.message}`);
+      process.exitCode = error.context?.exitCode || 1;
+    }
   },
 
   'deploy': async (options, app) => {

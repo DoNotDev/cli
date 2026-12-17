@@ -54,9 +54,9 @@ Last resort: after **`lookup_symbol`** + **`search_framework`**. If you must add
 | `dndev tc` | Type-check, once at the end of the work batch (before commit / deploy), never after each change or feature |
 | `dndev dev <app>` | Dev server |
 | `dndev test --app <app> [files...]` | Unit tests (all, or the given files, relative to the app) |
-| `dndev test:uat <app>` | E2E tests on a throwaway stack |
+| `dndev test --e2e <app>` | E2E tests on the project's kept stack (its data stays; `--replace` starts it again) |
 | `dndev build <app>` | Production build |
-| `dndev preview <app>` | Serve the production build |
+| `dndev preview <app>` | The production build on the project's kept UAT stack, to try by hand (never the live database) |
 | `dndev uat <app>` | Ship to the UAT environment |
 | `dndev deploy <app>` | Ship to production (database, functions, frontend) |
 
