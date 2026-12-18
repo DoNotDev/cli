@@ -1,5 +1,11 @@
 # @donotdev/cli
 
+## Unreleased
+
+### Breaking Changes
+
+- **Breaking:** the `functions-supabase` template no longer ships `supabase/migrations/20250101000000..08_*.sql` (idempotency, rate limits, cleanup jobs, metrics, webhook events, rate_limit_check, crud_bulk). The SQL lives in `@donotdev/functions` (`SUPABASE_SERVER_SQL`) and `dn deploy` applies it. Migration: none; an existing app keeps its copies (its migration history needs them).
+
 ## 0.5.0
 
 ### Breaking Changes

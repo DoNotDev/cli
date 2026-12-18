@@ -1,7 +1,7 @@
 // supabase/functions/stripe-webhook/index.ts
 // Supabase Edge Function — Stripe webhook (subscriptions, payments, orders)
 // Deploy with JWT verification off: Stripe authenticates with its signature.
-// Requires migration 20250101000005_webhook_events.sql
+// Requires WEBHOOK_EVENTS_SQL (`dn deploy` applies it from @donotdev/functions)
 
 import { createStripeWebhook } from '@donotdev/functions/supabase';
 
