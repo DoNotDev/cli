@@ -1,7 +1,7 @@
 /**
  * @fileoverview User Management - DataTable with search, sort, pagination, export.
  *
- * Replace mock data with live accounts: `const { users, loading, error } = useAuthUsers()`
+ * Replace mock data with live accounts: `const { items, status, error } = useAuth('users')`
  * from '@donotdev/auth' (every auth account: email, confirmation, sign-in dates; needs the
  * admin-only `listAuthUsers` server function deployed). Use useCrudList(userEntity) for
  * your own user table. Column definitions should match the fields you show.
@@ -29,7 +29,7 @@ export const meta: PageMeta = {
 };
 
 // ============================================================================
-// MOCK DATA - Replace with useAuthUsers() (auth accounts) or useCrudList(userEntity)
+// MOCK DATA - Replace with useAuth('users') (auth accounts) or useCrudList(userEntity)
 // ============================================================================
 
 const users = [

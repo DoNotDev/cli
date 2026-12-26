@@ -1,6 +1,6 @@
 # @donotdev/cli
 
-## Unreleased
+## 0.5.2
 
 ### Breaking Changes
 
