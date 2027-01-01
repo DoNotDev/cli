@@ -1,4 +1,3 @@
-/* apps/{{appName}}/src/globals.css */
 @import '@donotdev/ui/dndev.css';
 
 @import './themes.css';

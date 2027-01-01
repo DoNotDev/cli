@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/db-check.ts
 /**
  * @fileoverview DB Check Command
  * @description Lists, per generated CHECK constraint (`<table>_<column>_<rule>`, added

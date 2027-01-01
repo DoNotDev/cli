@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/coach.ts
 /**
  * @fileoverview Coach Command
  * @description Repo-level advisor that scans all apps and detects providers.

@@ -81,7 +81,7 @@ export default function HomePage() {
           <Card
             title="Emulators"
             content={[
-              'dndev emu start → Firebase emulators',
+              'dndev emu → Firebase emulators',
               'Select: Auth + Firestore + Functions',
               'Test auth and CRUD locally',
             ]}

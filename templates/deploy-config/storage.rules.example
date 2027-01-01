@@ -1,8 +1,9 @@
+// Generated from the entities by `dndev deploy`. Remove this line to write the rules by hand.
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
     match /{allPaths=**} {
-      allow read, write: if request.auth != null;
+      allow read, write: if false;
     }
   }
 }

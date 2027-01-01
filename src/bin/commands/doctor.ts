@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/doctor.ts
 /**
  * @fileoverview Doctor Command
  * @description Check project health by validating provider connections and env files.

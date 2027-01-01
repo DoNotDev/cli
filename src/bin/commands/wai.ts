@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/wai.ts
 /**
  * @fileoverview WAI-WAY Command
  * @description Output the WAI-WAY activation prompt to your terminal or clipboard.

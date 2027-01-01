@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/setup.ts
 /**
  * @fileoverview Setup Command
  * @description Automatically set up infrastructure for detected providers.

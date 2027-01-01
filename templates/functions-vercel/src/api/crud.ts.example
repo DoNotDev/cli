@@ -1,0 +1,15 @@
+// functions/src/api/crud.ts
+
+/**
+ * @fileoverview {{APP_NAME}} CRUD route
+ * @description Every CRUD operation of the {{APP_NAME}} entities, over Firestore, at `POST /api/crud`
+ * (`{ _functionName: 'create_<collection>', ... }`). Access rules come from the entities.
+ */
+
+import { createVercelCrudFunctions } from '@donotdev/functions/vercel/crud';
+
+// Import your entities
+// import * as entities from 'entities';
+const entities = {}; // TODO: Replace with your entity imports
+
+export default createVercelCrudFunctions(entities);

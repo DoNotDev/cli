@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/bump.ts
 /**
  * @fileoverview Bump Command
  * @description Update @donotdev/* packages and external dependencies to latest

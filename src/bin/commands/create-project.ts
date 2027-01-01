@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/create-project.ts
 /**
  * @fileoverview Project Creator Command
  * @description Create a new DoNotDev project with complete structure.

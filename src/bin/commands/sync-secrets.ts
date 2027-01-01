@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/sync-secrets.ts
 /**
  * @fileoverview Secrets Sync Command
  * @description Sync environment variables from local .env files to Firebase Secrets Manager,

@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/test.ts
 /**
  * @fileoverview Test Command
  * @description Tests. At a terminal with nothing named, asks what (unit, e2e, both) and for

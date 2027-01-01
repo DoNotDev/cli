@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/create-app.ts
 /**
  * @fileoverview App Creator Command
  * @description Creates individual apps in a workspace with DoNotDev features.

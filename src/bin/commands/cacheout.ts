@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/cacheout.ts
 /**
  * @fileoverview Cacheout Command
  * @description Universal cache cleaning utility for modern JS/TS projects.

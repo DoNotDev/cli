@@ -1,5 +1,29 @@
 # @donotdev/cli
 
+## 0.5.3
+
+### Patch Changes
+
+- **Fix:** a new project's `.gitignore` excludes `.uat/` (local UAT runs: live copy, logins, signing key).
+
+- **Fix:** a new Firebase app starts with closed Firestore and Storage rules, generated from its entities at deploy; they let any signed-in user read and write everything before.
+
+- **A failed command fails for a CI too:** `dndev db-check`, `bump`, `format`, `setup-cicd` and the other plain commands exited 0 whatever they returned (`db-check` with violating rows included).
+
+- **`dndev build --mode`, `dndev emu --services/--auth/--firestore/--stripe` and `dndev type-check --package`** reach their command: they were accepted, then dropped.
+
+- **An error is printed once,** as `Command failed: …`: some commands ended in a stack trace, others repeated the error of the failed step.
+
+- **`dndev init <name>` uses the name given,** and `dndev create-app` keeps every flag (`--billing`, `--oauth` were dropped). A name that is a path (`..`) is refused: it offered to replace the parent folder.
+
+- **`dndev init` in an existing project** no longer writes `tsconfig.json` references to folders that do not exist, and a missing template file stops with an error.
+
+- **`dndev init` in a folder that contains `packages/`** is no longer taken for the framework's own checkout.
+
+- **`functions-supabase` template: `set-custom-claims` starts.** It called `createSetCustomClaims()` without the required `allowedClaimKeys` and crashed. An existing project lists the claims its users may set on themselves, or deletes the function: it never sets a role (`dndev make-admin` does).
+
+- **`functions-vercel` template: one CRUD route, `src/api/crud.ts`** (`createVercelCrudFunctions`), in place of the five `src/api/crud/*` handlers, which checked no access rule; `firebase-functions` joins its dependencies.
+
 ## 0.5.2
 
 ### Breaking Changes

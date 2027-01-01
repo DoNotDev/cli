@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/uat.ts
 /**
  * @fileoverview UAT Command
  * @description Ship the code on this machine (working tree, installed framework,

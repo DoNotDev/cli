@@ -1,5 +1,3 @@
-// packages/cli/src/index.ts
-
 /**
  * @donotdev/cli - DoNotDev Framework CLI
  *
@@ -7,7 +5,6 @@
  * Tooling is the source of truth for all CLI code.
  */
 
-// Command functions only - CLI package is for running commands, not programmatic API
 export {
   createApp,
   createProject,

@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/preview.ts
 /**
  * @fileoverview Preview Command
  * @description The apps' production builds on the project's UAT stack (kept with its

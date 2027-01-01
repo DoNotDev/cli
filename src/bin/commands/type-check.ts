@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/type-check.ts
 /**
  * @fileoverview Type Check Command
  * @description Run TypeScript type-checking across all packages and apps in the project.

@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/stats.ts
 /**
  * @fileoverview Stats Command
  * @description Lighthouse audit of the live site of an app, mobile and desktop: the

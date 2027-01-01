@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/dev.ts
 /**
  * @fileoverview Dev Command
  * @description Start the development server for an app with smart app detection.

@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/deploy.ts
 /**
  * @fileoverview Deploy Command
  * @description Deploy your application to production (Firebase, Supabase or Vercel).

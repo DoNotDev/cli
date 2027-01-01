@@ -1,5 +1,4 @@
 'use client';
-// apps/{{appName}}/src/pages/HomePage.tsx
 
 /**
  * @fileoverview Home page component

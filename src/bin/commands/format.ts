@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/format.ts
 /**
  * @fileoverview Format Command
  * @description Standardized project-wide formatting according to framework rules.

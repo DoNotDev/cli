@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/seed.ts
 /**
  * @fileoverview Seed Command
  * @description Generate and insert sample data into the project database.

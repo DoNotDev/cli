@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/setup-cicd.ts
 /**
  * @fileoverview CI/CD Setup Command
  * @description Automatically configure CI/CD for your project.

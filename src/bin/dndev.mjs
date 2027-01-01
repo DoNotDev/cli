@@ -15,22 +15,17 @@
  * @author AMBROISE PARK Consulting
  */
 
-// ============================================================================
-// VERSION — injected by esbuild at bundle time, fallback for dev
-// ============================================================================
 
 /* global __CLI_VERSION__ */
 const CLI_VERSION = typeof __CLI_VERSION__ !== 'undefined' ? __CLI_VERSION__ : '0.0.0';
 
 const args = process.argv.slice(2);
 
-// Handle --version immediately (before any imports)
 if (args.length === 1 && (args[0] === '--version' || args[0] === '-v')) {
   console.log(CLI_VERSION);
   process.exit(0);
 }
 
-// Handle --help immediately (from registry — inlined by esbuild)
 if (args.length === 0 || (args.length === 1 && (args[0] === '--help' || args[0] === '-h'))) {
   const { generateHelpText } = await import('@donotdev/tooling/src/cli/command-registry.ts');
   console.log(`DoNotDev CLI v${CLI_VERSION}\n`);
@@ -38,24 +33,15 @@ if (args.length === 0 || (args.length === 1 && (args[0] === '--help' || args[0] 
   process.exit(0);
 }
 
-// ============================================================================
-// IMPORTS
-// ============================================================================
 
 import { Command } from 'commander';
-import {
-  getPublicCommands,
-  getAppCommandNames,
-} from '@donotdev/tooling/src/cli/command-registry.ts';
+import { getPublicCommands } from '@donotdev/tooling/src/cli/command-registry.ts';
 import {
   baseName,
   registerCommand,
 } from '@donotdev/tooling/src/cli/entry-helpers.ts';
-import { extractCommonOptions } from '@donotdev/tooling/src/utils/cli-args.ts';
+import { preprocessArgs } from '@donotdev/tooling/src/utils/cli-args.ts';
 
-// ============================================================================
-// PROGRAM SETUP
-// ============================================================================
 
 const program = new Command();
 
@@ -66,131 +52,80 @@ program
   .usage('<command>[:<app>] [options]')
   .helpCommand('help [command]', 'display help for command');
 
-// ============================================================================
-// ACTION OVERRIDES — commands with non-trivial arg mapping
-// ============================================================================
 
 /**
- * Run an app command by temporarily setting process.argv for tooling's main().
+ * Run a command: the number its main() returns is the exit code, and an error is printed
+ * once (a failed step has already printed its own).
  */
-async function runAppCommand(commandPath, app, commonOptions) {
-  const savedArgv = process.argv;
-  process.argv = app
-    ? [savedArgv[0], savedArgv[1], app]
-    : [savedArgv[0], savedArgv[1]];
+async function run(command) {
   try {
-    const { main } = await import(commandPath);
-    process.exitCode = await main(commonOptions);
+    const exitCode = await command();
+    if (typeof exitCode === 'number') process.exitCode = exitCode;
   } catch (error) {
-    console.error(`Command failed: ${error.message}`);
+    if (!error[Symbol.for('dndev.displayed')]) {
+      console.error(`Command failed: ${error.message}`);
+    }
     process.exitCode = error.context?.exitCode || 1;
-  } finally {
-    process.argv = savedArgv;
   }
 }
 
-/** Make default 'standard' action: lazy import → main(options) */
+/** Default 'standard' action: lazy import → main(options, ...positionals) */
 function makeStandardAction(commandPath) {
   return async (options, ...positionalArgs) => {
-    try {
-      const { main } = await import(commandPath);
-      await main(options, ...positionalArgs);
-    } catch (error) {
-      console.error(`Command failed: ${error.message}`);
-      process.exitCode = error.context?.exitCode || 1;
-    }
+    const { main } = await import(commandPath);
+    return main(options, ...positionalArgs);
   };
 }
 
-/** Make default 'app' action: mutate process.argv, call main() */
+/** Default 'app' action: main() reads the app from process.argv, the flags from its options */
 function makeAppAction(commandPath) {
   return async (options, app) => {
-    await runAppCommand(commandPath, app, extractCommonOptions(options));
+    const savedArgv = process.argv;
+    process.argv = app
+      ? [savedArgv[0], savedArgv[1], app]
+      : [savedArgv[0], savedArgv[1]];
+    try {
+      const { main } = await import(commandPath);
+      return await main(options);
+    } finally {
+      process.argv = savedArgv;
+    }
   };
 }
 
 const ACTION_OVERRIDES = {
-  'create-app': async (options, name) => {
-    const appName = name || options.name;
-    const { main } = await import('./commands/create-app.js');
-    if (appName) {
-      await main({
-        ...options,
-        name: appName,
-      });
-    } else {
-      await main(options);
-    }
-  },
-
-  'type-check': async (options, app) => {
+  'type-check': async (options, packageArg) => {
     const { main } = await import('./commands/type-check.js');
-    process.exitCode = await main({ ...options, package: app });
+    return main({ ...options, package: packageArg ?? options.package });
   },
 
   'cacheout': async (options, app) => {
-    if (app) options.app = app;
     const { main } = await import('./commands/cacheout.js');
-    process.exitCode = await main(options);
+    return main({ ...options, app: app ?? options.app });
   },
 
-  // Every parsed flag goes through (not only the common ones): uat.ts maps each
-  // uat flag explicitly and sets uat: true itself, never from a flag.
   'uat': async (options, app) => {
-    try {
-      const { main } = await import('./commands/uat.js');
-      await main({ ...options, app });
-    } catch (error) {
-      // --refresh-data throws before the deploy runs: exit non-zero, and report it unless
-      // the failed step already printed it (wasDisplayed, utils/cli-run.ts).
-      if (!error[Symbol.for('dndev.displayed')]) {
-        console.error(`Command failed: ${error.message}`);
-      }
-      process.exitCode = error.context?.exitCode || 1;
-    }
+    const { main } = await import('./commands/uat.js');
+    return main({ ...options, app });
   },
 
-  // dev: --uat on top of the common options (runAppCommand passes those only).
-  'dev': async (options, app) => {
-    await runAppCommand('./commands/dev.js', app, {
-      ...extractCommonOptions(options),
-      uat: options.uat,
-    });
-  },
-
-  // test: positional test files after the options (main(options, files)).
-  'test': async (options, files) => {
-    const { main } = await import('./commands/test.js');
-    process.exitCode = await main(options, files);
-  },
-
-  // preview: main(apps, options), apps first.
   'preview': async (options, apps) => {
     const { main } = await import('./commands/preview.js');
-    process.exitCode = await main(apps, options);
-  },
-
-  // stats: main(options, app), exit code 1 when a Lighthouse run failed.
-  'stats': async (options, app) => {
-    try {
-      const { main } = await import('./commands/stats.js');
-      process.exitCode = await main(options, app);
-    } catch (error) {
-      console.error(`Command failed: ${error.message}`);
-      process.exitCode = error.context?.exitCode || 1;
-    }
+    return main(apps, options);
   },
 
   'deploy': async (options, app) => {
     const { main } = await import('./commands/deploy.js');
-    await main({ ...options, app });
+    return main({ ...options, app });
   },
 
   'sync-secrets': async (options) => {
-    if (options.project) options.projectId = options.project;
-    if (options.vercelProject) options.vercelProjectId = options.vercelProject;
     const { main } = await import('./commands/sync-secrets.js');
-    process.exitCode = await main(options);
+    return main({
+      ...options,
+      projectId: options.project,
+      vercelProjectId: options.vercelProject,
+    });
   },
 
   'make-admin': async (options, userId) => {
@@ -202,44 +137,11 @@ const ACTION_OVERRIDES = {
     if (options.dryRun) args.push('--dry-run');
     if (options.verbose) args.push('--verbose');
     if (options.debug) args.push('--debug');
-    try {
-      const { main } = await import('./commands/make-admin.js');
-      await main(args);
-    } catch (error) {
-      console.error(`make-admin failed: ${error.message}`);
-      process.exitCode = error.context?.exitCode || 1;
-    }
-  },
-
-  'setup': async (options, provider) => {
-    const { main } = await import('./commands/setup.js');
-    process.exitCode = await main({ ...options, provider });
-  },
-
-  'doctor': async (options) => {
-    const { main } = await import('./commands/doctor.js');
-    process.exitCode = await main({ ...options, check: options.check });
-  },
-
-  'wai': async () => {
-    const { main } = await import('./commands/wai.js');
-    process.exitCode = await main();
-  },
-
-  'agent-setup': async (options) => {
-    const { main } = await import('./commands/agent-setup.js');
-    await main(options);
-  },
-
-  'init': async (options, name) => {
-    const { main } = await import('./commands/create-project.js');
-    await main({ ...options, projectName: name || options.projectName });
+    const { main } = await import('./commands/make-admin.js');
+    return main(args);
   },
 };
 
-// ============================================================================
-// REGISTER ALL PUBLIC COMMANDS FROM REGISTRY
-// ============================================================================
 
 for (const def of getPublicCommands()) {
   const cmdName = baseName(def.name);
@@ -257,31 +159,9 @@ for (const def of getPublicCommands()) {
     action = makeStandardAction(commandPath);
   }
 
-  registerCommand(program, def, action);
+  registerCommand(program, def, (...actionArgs) => run(() => action(...actionArgs)));
 }
 
-// ============================================================================
-// PARSE AND EXECUTE
-// ============================================================================
-
-function preprocessArgs(rawArgs) {
-  if (rawArgs.length === 0) return rawArgs;
-
-  const firstArg = rawArgs[0];
-  const appCommands = getAppCommandNames();
-
-  if (firstArg && firstArg.includes(':')) {
-    const colonIndex = firstArg.indexOf(':');
-    const command = firstArg.substring(0, colonIndex);
-    const app = firstArg.substring(colonIndex + 1);
-
-    if (appCommands.includes(command) && app) {
-      return [command, app, ...rawArgs.slice(1)];
-    }
-  }
-
-  return rawArgs;
-}
 
 program.on('command:*', () => {
   console.error(`Unknown command: ${program.args.join(' ')}`);

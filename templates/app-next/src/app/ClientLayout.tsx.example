@@ -1,5 +1,4 @@
 'use client';
-// src/app/ClientLayout.tsx
 
 // Import generated configs first to set globalThis._DNDEV_CONFIG_ before any hooks run
 // Each handler writes to its own file to avoid overwrites

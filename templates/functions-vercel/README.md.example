@@ -9,7 +9,7 @@ functions/
 ├── src/
 │   └── api/                         # One file = one function, served at /api/<path>
 │       ├── auth/                    # Authentication functions
-│       ├── crud/                    # CRUD functions
+│       ├── crud.ts                  # Every CRUD operation of the entities (POST /api/crud)
 {{#needsOAuth}}│       ├── oauth/                   # OAuth functions
 {{/needsOAuth}}{{#needsBilling}}│       └── billing/                 # Billing functions
 {{/needsBilling}}├── build.mjs                       # Bundles src/api/** into .vercel/output/functions

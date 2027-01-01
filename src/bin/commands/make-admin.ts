@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/make-admin.ts
 /**
  * @fileoverview Make Admin Command
  * @description Assign administrative roles to users.

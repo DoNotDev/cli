@@ -4,4 +4,9 @@
 
 import { createSetCustomClaims } from '@donotdev/functions/supabase';
 
-Deno.serve(createSetCustomClaims());
+/**
+ * Lets a signed-in user set their own claims. Only the claim keys listed here are
+ * self-assignable (privilege keys such as `role` or `admin` are always refused).
+ * Empty: every key is refused. Roles are given with `dndev make-admin`.
+ */
+Deno.serve(createSetCustomClaims({ allowedClaimKeys: [] }));

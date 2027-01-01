@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/agent-setup.ts
 /**
  * @fileoverview Agent Setup Command
  * @description Configure MCP servers for DoNotDev across different AI agents.

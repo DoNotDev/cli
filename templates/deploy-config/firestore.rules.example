@@ -1,11 +1,9 @@
+// Generated from the entities by `dndev deploy`. Remove this line to write the rules by hand.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isAuthenticated() {
-      return request.auth != null;
-    }
     match /{document=**} {
-      allow read, write: if isAuthenticated();
+      allow read, write: if false;
     }
   }
 }

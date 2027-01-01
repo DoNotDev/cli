@@ -40,7 +40,7 @@ cp apps/my-app/.env.example apps/my-app/.env
 ```bash
 # Development
 bun dev                      # Start dev server
-dndev emu start              # Start Firebase emulators (Auth, Firestore, Functions)
+dndev emu                    # Start Firebase emulators (Auth, Firestore, Functions)
 
 # Deployment
 dndev deploy                 # Deploy to Firebase (hosting + functions + rules)

@@ -101,3 +101,6 @@ temp/
 **/supabase/functions/.build/
 **/supabase/.branches/
 **/supabase/.temp/
+
+# Local UAT runs (live copy, logins, signing key)
+.uat/

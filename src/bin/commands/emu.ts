@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/emu.ts
 /**
  * @fileoverview Emulator Command
  * @description Start the development server with a local backend stack.

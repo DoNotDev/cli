@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/build.ts
 /**
  * @fileoverview Build Command
  * @description Build app for production (with smart app detection and build type selection).

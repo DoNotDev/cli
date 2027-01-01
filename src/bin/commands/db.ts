@@ -1,4 +1,3 @@
-// packages/cli/src/bin/commands/db.ts
 /**
  * @fileoverview DB Exec Command
  * @description Run custom database scripts with an injected DbContext.
